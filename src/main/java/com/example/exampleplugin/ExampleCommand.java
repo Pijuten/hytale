@@ -1,16 +1,23 @@
 package com.example.exampleplugin;
 
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.GameMode;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
+import com.hypixel.hytale.server.core.command.system.basecommands.AbstractPlayerCommand;
 import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import org.jspecify.annotations.NonNull;
 
 import javax.annotation.Nonnull;
 
 /**
  * This is an example command that will simply print the name of the plugin in chat when used.
  */
-public class ExampleCommand extends CommandBase {
+public class ExampleCommand extends AbstractPlayerCommand {
     private final String pluginName;
     private final String pluginVersion;
 
@@ -22,7 +29,8 @@ public class ExampleCommand extends CommandBase {
     }
 
     @Override
-    protected void executeSync(@Nonnull CommandContext ctx) {
+    protected void execute(@NonNull CommandContext ctx, @NonNull Store<EntityStore> store, @NonNull Ref<EntityStore> ref, @NonNull PlayerRef playerRef, @NonNull World var5) {
         ctx.sendMessage(Message.raw("Hello from the " + pluginName + " v" + pluginVersion + " plugin!"));
+        store.addComponent(ref, ExamplePlugin.getInstant().getQuickStackComponentType(), new QuickStackComponent());
     }
 }
