@@ -25,7 +25,7 @@ public class ExamplePlugin extends JavaPlugin {
         this.getEntityStoreRegistry().registerSystem(new QuickStackSystem());
     }
 
-    public static ExamplePlugin getInstant(){
+    public static ExamplePlugin getInstant() {
         return instance;
     }
 

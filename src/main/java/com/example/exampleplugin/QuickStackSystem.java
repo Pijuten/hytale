@@ -82,7 +82,7 @@ public class QuickStackSystem extends RefChangeSystem<EntityStore, QuickStackCom
             return;
 
         quickStackItem(chests, ItemsInInventory, backPackAndInventory);
-        playerRef.sendMessage(Message.raw("Stacked "+ (this.ItemInventoryCount - ItemsInInventory.size()) +" Items"));
+        playerRef.sendMessage(Message.raw("Stacked " + (this.ItemInventoryCount - ItemsInInventory.size()) + " Items"));
     }
 
     private void quickStackItem(List<ItemContainer> chests, List<ItemStack> itemsInInventory, CombinedItemContainer backPackAndInventory) {
@@ -107,7 +107,7 @@ public class QuickStackSystem extends RefChangeSystem<EntityStore, QuickStackCom
         List<ItemStack> ItemsInInventory = new ArrayList<>();
         for (short i = 0; i < backPackAndInventory.getCapacity(); i++) {
             ItemStack itemStack = backPackAndInventory.getItemStack(i);
-            if(itemStack==null||itemStack.isEmpty()) continue;
+            if (itemStack == null || itemStack.isEmpty()) continue;
             ItemsInInventory.add(itemStack);
         }
         this.ItemInventoryCount = ItemsInInventory.size();

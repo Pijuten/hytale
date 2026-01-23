@@ -13,10 +13,12 @@ public class QuickStackComponent implements Component<EntityStore> {
     public static ComponentType<EntityStore, QuickStackComponent> getComponentType() {
         return ExamplePlugin.getInstant().getQuickStackComponentType();
     }
+
     public QuickStackComponent(QuickStackComponent quickStackComponent) {
-        this.distance=quickStackComponent.distance;
+        this.distance = quickStackComponent.distance;
     }
-    public QuickStackComponent(float distance){
+
+    public QuickStackComponent(float distance) {
         this.distance = distance;
     }
 
@@ -24,7 +26,7 @@ public class QuickStackComponent implements Component<EntityStore> {
         this.distance = 100.0f;
     }
 
-    public float getDistance(){
+    public float getDistance() {
         return distance;
     }
 
